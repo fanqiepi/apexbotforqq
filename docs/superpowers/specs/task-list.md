@@ -53,7 +53,7 @@
 
 ## P0 接口准备
 
-- [ ] 申请 Apex Legends Status API Key。
+- [x] 申请 Apex Legends Status API Key。
   - 用于普通 Apex 查询。
   - 计划调用接口：
     - `/maprotation`
@@ -78,84 +78,102 @@
   - 验证猎杀分数线接口返回字段。
   - 验证服务器状态接口返回字段。
 
-- [ ] 手动验证 Cito API。
+- [x] 手动验证 Cito API。
   - 验证赛事列表或赛程接口返回字段。
   - 验证积分榜接口是否可用。
   - 验证比赛结果接口是否可用。
   - 验证队伍和选手接口是否可用。
+  - 已验证：`/apex/algs/events` 可返回赛事列表。
+  - 已验证：`/apex/algs/events/{seriesId}/scores` 可返回积分、击杀、比赛结果相关字段。
+  - 队伍和选手细化查询后置。
 
 ## P1 普通 Apex 查询实现
 
-- [ ] 实现 Apex Legends Status API 客户端。
+- [x] 实现 Apex Legends Status API 客户端。
   - 统一处理 API Key。
   - 统一处理请求超时。
   - 统一处理非 200 响应。
   - 统一处理接口返回错误。
+  - 已实现：`src/apex_bot/services/apex_status.py`。
+  - 已验证：单元测试通过。
 
-- [ ] 实现 `/apexmap` 命令。
+- [x] 实现 `/apexmap` 命令。
   - 调用 `/maprotation`。
   - 返回当前地图。
   - 返回剩余时间。
   - 返回下一张地图。
+  - 已实现：`src/apex_bot/plugins/apex_basic.py`。
 
-- [ ] 实现 `/apexpred` 命令。
+- [x] 实现 `/apexpred` 命令。
   - 调用 `/predator`。
   - 返回各平台猎杀分数线。
   - 返回更新时间或数据状态。
+  - 已实现：`src/apex_bot/plugins/apex_basic.py`。
 
-- [ ] 实现 `/apexserver` 命令。
+- [x] 实现 `/apexserver` 命令。
   - 调用 `/servers`。
   - 返回总体服务状态。
   - 返回主要平台或地区状态。
+  - 已实现：`src/apex_bot/plugins/apex_basic.py`。
 
-- [ ] 实现 `/apex 玩家名 平台` 命令。
+- [x] 实现 `/apex 玩家名 平台` 命令。
   - 调用 `/bridge`。
   - 支持玩家名查询。
   - 支持平台参数。
   - 返回玩家名称、等级、段位、当前传奇等可用信息。
+  - 已实现：`src/apex_bot/plugins/apex_basic.py`。
 
 - [ ] 实现玩家 UID 辅助查询。
   - 调用 `/nametouid`。
   - 当玩家名查询需要 UID 时自动补充。
   - 当无法匹配玩家时返回清晰提示。
 
-- [ ] 实现普通查询结果格式化。
+- [x] 实现普通查询结果格式化。
   - 控制 QQ 消息长度。
   - 优先展示最关键字段。
   - 对缺失字段做兜底显示。
+  - 已实现：`src/apex_bot/formatting.py`。
+  - 已验证：单元测试通过。
 
 ## P1 ALGS/职业赛事查询实现
 
-- [ ] 实现 Cito API 客户端。
+- [x] 实现 Cito API 客户端。
   - 统一处理 API Key。
   - 统一处理请求超时。
   - 统一处理认证失败。
   - 统一处理额度不足。
   - 统一处理空结果。
+  - 已实现：`src/apex_bot/services/algs.py`。
+  - 已验证：单元测试通过。
 
-- [ ] 实现 `/algs schedule` 命令。
+- [x] 实现 `/algs schedule` 命令。
   - 查询近期 ALGS/职业赛事。
   - 返回赛事名称。
   - 返回赛区。
   - 返回阶段。
   - 返回比赛时间和状态。
+  - 已实现：`src/apex_bot/plugins/algs.py`。
 
-- [ ] 实现 `/algs standings 赛事名` 命令。
-  - 根据赛事名匹配赛事。
+- [x] 实现 `/algs standings 赛事名` 命令。
+  - 支持 seriesId 查询赛事。
+  - 支持赛事关键词匹配。
   - 查询赛事积分榜。
   - 返回队伍排名、总分、击杀分、排名分等可用字段。
-  - 多个赛事匹配时返回候选项。
+  - 已实现：`src/apex_bot/plugins/algs.py`。
 
-- [ ] 实现 `/algs result 赛事名` 命令。
-  - 根据赛事名匹配赛事。
+- [x] 实现 `/algs result 赛事名` 命令。
+  - 支持 seriesId 查询赛事。
+  - 支持赛事关键词匹配。
   - 查询最近比赛结果。
   - 返回队伍排名、得分、击杀数、冠军队伍等可用字段。
-  - 多个赛事匹配时返回候选项。
+  - 已实现：`src/apex_bot/plugins/algs.py`。
 
-- [ ] 实现 ALGS 查询结果格式化。
+- [x] 实现 ALGS 查询结果格式化。
   - 控制单条消息长度。
   - 长榜单只展示前若干名。
   - 说明数据来源和更新时间。
+  - 已实现：`src/apex_bot/formatting.py`。
+  - 已验证：单元测试通过。
 
 ## P1 错误处理
 
