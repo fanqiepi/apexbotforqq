@@ -11,35 +11,45 @@
 
 ## P0 项目启动
 
-- [ ] 确认 Python 版本和包管理工具。
-  - 建议使用 Python 3.11 或 3.12。
-  - 建议使用 `uv` 或 `pip` 管理依赖。
+- [x] 确认 Python 版本和包管理工具。
+  - 当前环境：Python 3.13.0，pip 24.2。
+  - 当前未安装：uv、poetry、pdm、pipx。
 
-- [ ] 初始化 NoneBot2 项目。
+- [x] 初始化 NoneBot2 项目。
   - 下载并创建 NoneBot2 项目骨架。
   - 确认 Bot 可以在本地启动。
+  - 已安装：nonebot2 2.5.0。
+  - 已验证：`bot.py` 可启动，监听 `http://127.0.0.1:8080`。
 
-- [ ] 安装 QQ 接入相关依赖。
+- [x] 安装 QQ 接入相关依赖。
   - 安装 NoneBot2 OneBot v11 适配器。
   - 准备 NapCatQQ 运行环境。
   - 确认 NapCatQQ 与 NoneBot2 可以建立连接。
+  - 已安装：nonebot-adapter-onebot 2.4.6。
+  - 已验证：NapCatQQ 通过反向 WebSocket 连接到 NoneBot2，Bot `2262583393` connected。
 
-- [ ] 建立基础项目结构。
+- [x] 建立基础项目结构。
   - 配置入口文件。
   - 配置插件目录。
   - 配置服务层目录。
   - 配置测试目录。
   - 保留 `.env.example` 用于说明环境变量。
+  - 已创建：`bot.py`、`pyproject.toml`、`src/apex_bot/plugins/ping.py`、`src/apex_bot/services/`、`src/apex_bot/models/`、`tests/`、`.env.example`。
 
-- [ ] 配置基础环境变量。
+- [x] 配置基础环境变量。
   - OneBot 连接地址。
   - Apex Legends Status API Key。
   - Cito API Key。
   - HTTP 请求超时时间。
+  - 已创建：`.env.example`。
+  - 已确认：OneBot 反向 WebSocket 地址为 `ws://127.0.0.1:8080/onebot/v11/ws`。
+  - API Key 当前未填写，归入 P0 接口准备。
 
-- [ ] 建立最小可运行 Bot。
+- [x] 建立最小可运行 Bot。
   - 实现一个 `/ping` 或 `/help` 基础命令。
   - 在 QQ 群或私聊中验证 Bot 能收到消息并回复。
+  - 已实现：`/ping` 命令。
+  - 已验证：插件可加载，QQ 消息链路可用，`/ping` 可回复。
 
 ## P0 接口准备
 
@@ -254,4 +264,3 @@
 - [ ] 增加更多中文化映射。
 - [ ] 增加更完整的 ALGS 历史数据查询。
 - [ ] 评估是否需要接入 Battlefy 或 Liquipedia 作为补充数据源。
-
