@@ -69,13 +69,22 @@ def format_servers(data: dict[str, Any]) -> str:
     for name, info in data.items():
         if not isinstance(info, dict):
             continue
-        status = info.get("Status") or info.get("status") or "未知"
-        code = info.get("HTTPCode")
-        suffix = f" HTTP {code}" if code not in (None, "") else ""
-        lines.append(f"{name}：{status}{suffix}")
+        if "Status" in info or "status" in info:
+            lines.append(_format_server_line(name, info))
+            continue
+        for region, region_info in info.items():
+            if isinstance(region_info, dict):
+                lines.append(_format_server_line(f"{name} {region}", region_info))
     if len(lines) == 1:
         lines.append("暂无可展示数据")
     return "\n".join(lines[:12])
+
+
+def _format_server_line(name: str, info: dict[str, Any]) -> str:
+    status = info.get("Status") or info.get("status") or "未知"
+    code = info.get("HTTPCode")
+    suffix = f" HTTP {code}" if code not in (None, "") else ""
+    return f"{name}：{status}{suffix}"
 
 
 def format_algs_events(data: Any) -> str:

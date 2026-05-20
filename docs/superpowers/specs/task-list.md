@@ -72,11 +72,15 @@
     - ALGS teams
     - ALGS players
 
-- [ ] 手动验证 Apex Legends Status API。
+- [x] 手动验证 Apex Legends Status API。
   - 验证地图轮换接口返回字段。
   - 验证玩家查询接口返回字段。
   - 验证猎杀分数线接口返回字段。
   - 验证服务器状态接口返回字段。
+  - 已验证：`/maprotation` 返回 HTTP 200。
+  - 已验证：`/bridge` 可通过玩家名 `chalz` 和平台 `PC` 返回玩家信息。
+  - 已验证：`/predator` 返回 HTTP 200。
+  - 已验证：`/servers` 返回 HTTP 200。
 
 - [x] 手动验证 Cito API。
   - 验证赛事列表或赛程接口返回字段。
@@ -279,6 +283,10 @@
 - [ ] 增加指定群启用/禁用配置。
 - [ ] 增加管理员命令。
 - [ ] 增加持久化缓存。
+  - 记录：Cito 免费额度为每月 500 次 API calls。
+  - 后续需要针对 ALGS events 和 scores 增加本地持久化缓存。
+  - events 接口应低频刷新，避免每次关键词查询都消耗额度。
+  - scores 接口应按 seriesId 缓存，避免同一赛事被重复查询。
 - [ ] 增加更多中文化映射。
 - [ ] 增加更完整的 ALGS 历史数据查询。
 - [ ] 评估是否需要接入 Battlefy 或 Liquipedia 作为补充数据源。

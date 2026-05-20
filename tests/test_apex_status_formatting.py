@@ -65,3 +65,16 @@ class ApexStatusFormattingTests(unittest.TestCase):
 
         self.assertIn("Origin_login：UP", message)
         self.assertIn("EA_novafusion：DOWN", message)
+
+    def test_formats_nested_server_regions(self) -> None:
+        message = format_servers(
+            {
+                "Origin_login": {
+                    "EU-West": {"Status": "UP", "HTTPCode": 200},
+                    "US-West": {"Status": "DOWN", "HTTPCode": 503},
+                }
+            }
+        )
+
+        self.assertIn("Origin_login EU-West：UP", message)
+        self.assertIn("Origin_login US-West：DOWN", message)
