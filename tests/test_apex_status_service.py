@@ -39,6 +39,20 @@ class ApexStatusClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["global"]["level"], 500)
         self.assertEqual(calls, [("/bridge", {"auth": "secret", "player": "Player", "platform": "PC"})])
 
+    async def test_player_summary_accepts_uid_and_platform(self) -> None:
+        calls = []
+
+        async def fake_get(path, params):
+            calls.append((path, params))
+            return {"global": {"uid": "1008114351642", "level": 500}}
+
+        client = ApexStatusClient(ApexStatusConfig(api_key="secret"), get_json=fake_get)
+
+        result = await client.player_summary_by_uid("1008114351642", "PC")
+
+        self.assertEqual(result["global"]["uid"], "1008114351642")
+        self.assertEqual(calls, [("/bridge", {"auth": "secret", "uid": "1008114351642", "platform": "PC"})])
+
     async def test_missing_api_key_raises_clear_error(self) -> None:
         client = ApexStatusClient(ApexStatusConfig(api_key=""))
 
@@ -54,6 +68,16 @@ class ApexStatusClientTests(unittest.IsolatedAsyncioTestCase):
         ):
             with self.assertRaisesRegex(ApexStatusError, "请求过于频繁"):
                 client._sync_http_get_json("/maprotation", {"auth": "secret"})
+
+    def test_http_404_raises_player_not_found_error(self) -> None:
+        client = ApexStatusClient(ApexStatusConfig(api_key="secret"))
+
+        with patch(
+            "src.apex_bot.services.apex_status.urlopen",
+            side_effect=HTTPError("url", 404, "Not Found", {}, None),
+        ):
+            with self.assertRaisesRegex(ApexStatusError, "未查询到该玩家"):
+                client._sync_http_get_json("/bridge", {"auth": "secret", "player": "missing", "platform": "PC"})
 
 
 class ApexStatusConfigTests(unittest.TestCase):

@@ -32,7 +32,7 @@ def format_player_summary(data: dict[str, Any]) -> str:
     rank_div = rank.get("rankDiv")
     rank_score = rank.get("rankScore")
     rank_text = rank_name
-    if rank_div not in (None, "", "未知"):
+    if rank_div not in (None, "", "未知", 0, "0"):
         rank_text = f"{rank_text} {_roman_rank(rank_div)}"
     if rank_score not in (None, "", "未知"):
         rank_text = f"{rank_text} {rank_score}"

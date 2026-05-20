@@ -10,6 +10,9 @@ from src.apex_bot.formatting import (
     format_predator,
     format_servers,
 )
+from src.apex_bot.help_text import build_help_text
+from src.apex_bot.match_summary import build_latest_match_summary
+from src.apex_bot.platforms import normalize_platform
 from src.apex_bot.services.algs import AlgsClient, AlgsError, event_id, find_event_matches
 from src.apex_bot.services.apex_status import ApexStatusClient, ApexStatusError
 
@@ -17,6 +20,8 @@ from src.apex_bot.services.apex_status import ApexStatusClient, ApexStatusError
 async def run_cli(argv: list[str] | None = None) -> str:
     parser = argparse.ArgumentParser(prog="apex-bot")
     subparsers = parser.add_subparsers(dest="command")
+    subparsers.add_parser("help")
+    subparsers.add_parser("apexmatch")
     subparsers.add_parser("map")
     subparsers.add_parser("pred")
     subparsers.add_parser("server")
@@ -44,7 +49,16 @@ async def run_cli(argv: list[str] | None = None) -> str:
             if not args.name:
                 return "用法：python -m src.apex_bot.cli player 玩家名 平台"
             client = ApexStatusClient()
-            return format_player_summary(await client.player_summary(args.name, args.platform.upper()))
+            platform = normalize_platform(args.platform)
+            if args.name.isdigit():
+                data = await client.player_summary_by_uid(args.name, platform)
+            else:
+                data = await client.player_summary(args.name, platform)
+            return format_player_summary(data)
+        if args.command == "help":
+            return build_help_text()
+        if args.command == "apexmatch":
+            return await build_latest_match_summary()
         if args.command == "algs":
             client = AlgsClient()
             if args.action == "schedule":
@@ -60,7 +74,7 @@ async def run_cli(argv: list[str] | None = None) -> str:
     except (ApexStatusError, AlgsError) as exc:
         return str(exc)
 
-    return "用法：python -m src.apex_bot.cli {map|pred|server|player}"
+    return "用法：python -m src.apex_bot.cli {help|map|pred|server|player|algs}"
 
 
 async def _resolve_algs_series_id(client: AlgsClient, query: str) -> str | list[dict[str, object]]:
@@ -71,7 +85,7 @@ async def _resolve_algs_series_id(client: AlgsClient, query: str) -> str | list[
         return event_id(matches[0])
     if len(matches) > 1:
         return matches
-    raise AlgsError("未找到匹配的 ALGS 赛事，请先使用 algs schedule 查看赛事列表")
+    raise AlgsError("未查询到该赛事")
 
 
 def main() -> None:

@@ -55,6 +55,9 @@ class ApexStatusClient:
     async def player_summary(self, player: str, platform: str) -> dict[str, Any]:
         return await self._request("/bridge", {"player": player, "platform": platform})
 
+    async def player_summary_by_uid(self, uid: str, platform: str) -> dict[str, Any]:
+        return await self._request("/bridge", {"uid": uid, "platform": platform})
+
     async def name_to_uid(self, player: str, platform: str) -> dict[str, Any]:
         return await self._request("/nametouid", {"player": player, "platform": platform})
 
@@ -97,6 +100,8 @@ class ApexStatusClient:
             with urlopen(request, timeout=self.config.timeout_seconds) as response:
                 body = response.read().decode("utf-8")
         except HTTPError as exc:
+            if exc.code == 404 and path == "/bridge":
+                raise ApexStatusError("未查询到该玩家") from exc
             if exc.code == 429:
                 raise ApexStatusError("Apex Status API 请求过于频繁，请稍后再试") from exc
             raise ApexStatusError(f"Apex Status API 请求失败：HTTP {exc.code}") from exc

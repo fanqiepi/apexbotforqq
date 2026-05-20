@@ -42,5 +42,5 @@ async def _resolve_series_id(client: AlgsClient, query: str) -> str:
         return event_id(matches[0])
     if len(matches) > 1:
         await algs.finish(format_algs_event_candidates(matches))
-    await algs.finish("未找到匹配的 ALGS 赛事，请先使用 /algs schedule 查看赛事列表")
+    await algs.finish("未查询到该赛事")
     return ""

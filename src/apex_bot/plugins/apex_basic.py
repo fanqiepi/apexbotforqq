@@ -8,6 +8,7 @@ from src.apex_bot.formatting import (
     format_predator,
     format_servers,
 )
+from src.apex_bot.platforms import normalize_platform
 from src.apex_bot.services.apex_status import ApexStatusClient, ApexStatusError
 
 apex_map = on_command("apexmap", aliases={"地图"}, priority=10, block=True)
@@ -54,10 +55,13 @@ async def handle_apex_player(args: Message = CommandArg()) -> None:
         await apex_player.finish("用法：/apex 玩家名 平台，例如 /apex Player PC")
 
     player = parts[0]
-    platform = parts[1].upper() if len(parts) > 1 else "PC"
+    platform = normalize_platform(parts[1]) if len(parts) > 1 else "PC"
     client = ApexStatusClient()
     try:
-        data = await client.player_summary(player, platform)
+        if player.isdigit():
+            data = await client.player_summary_by_uid(player, platform)
+        else:
+            data = await client.player_summary(player, platform)
     except ApexStatusError as exc:
         await apex_player.finish(str(exc))
     await apex_player.finish(format_player_summary(data))
